@@ -1,0 +1,15 @@
+# Dossier des dépendances npm
+/node_modules
+
+# Dossier du code compilé (TypeScript)
+/dist
+/out
+/*.js
+
+# Fichiers de log et de cache
+npm-debug.log
+.DS_Store
+
+
+# Fichiers de configuration sensibles
+.env
