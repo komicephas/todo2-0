@@ -80,45 +80,48 @@ export async function deleteTache(id: number) {
 //pour les users
 
 
-export async function getAllUser () {
-    const result : QueryResult<users> = await query (`SELECT * FROM "User"`) 
-    return result.rows ; 
-    
+export async function getAllUser() {
+    const result: QueryResult<users> = await query(`SELECT * FROM "User"`);
+    return result.rows;
 }
 
-export async function getUserparId(id :number ) { 
-    const result : QueryResult<users> = await base_donne.query(`SELECT FROM "User" WHERE id=$1 ` ,[id])
-    return result.rows[0] || null ; 
-    
+export async function getUserparId(id: number) {
+    const result: QueryResult<users> = await base_donne.query(`SELECT * FROM "User" WHERE id = $1`, [id]);
+    return result.rows[0] || null;
 }
 
-export async function createUser(user: Omit<users,  "id" > ) {
-    const result : QueryResult<users> =  await query (`
-        INSERT INTO "User"( noms , prenoms , email , password  ) VALUES ($1 , $2 , $3 , $4) RETURNING* 
-        ` , [
-            user.noms ,
-            user.prenoms , 
-            user.email , 
+export async function createUser(user: Omit<users, "id">) {
+    const result: QueryResult<users> = await query(
+        `INSERT INTO "User"(noms, prenoms, email, password) VALUES ($1, $2, $3, $4) RETURNING *`,
+        [
+            user.noms,
+            user.prenoms,
+            user.email,
             user.password
-        ] 
+        ]
     );
+    return result.rows[0];
+}
 
-} 
+export async function updateUser(id: number, user: Partial<Omit<users, "id">>) {
+    const fields = [];
+    const values = [];
+    let index = 1;
+    for (const [key, value] of Object.entries(user)) {
+        fields.push(`${key} = $${index}`);
+        values.push(value);
+        index++;
+    }
+    values.push(id);
 
-// export async function updateduser(id: number , user : Partial<Omit<users , "id">> ) {
-//     const fields[]; 
-//     const values[];
-//     const index= 1;
-//     for(const[key , value] of Object.entries(user){
-//          fields.push(`${key}=$${index}` ) ;
-//          values.push (`${value}`) ;  
-//          index++ ; 
-//     }); 
-    
-// }
+    const result = await base_donne.query(
+        `UPDATE "User" SET ${fields.join(", ")} WHERE id = $${index} RETURNING *`,
+        values
+    );
+    return result.rows[0];
+}
 
-export async function deleteUser(id:number) {
-    const result = await base_donne.query (`DELETE FROM "User" WHERE id=$1 RETURNING `, [id])
-    return result.rows[0]
-    
+export async function deleteUser(id: number) {
+    const result = await base_donne.query(`DELETE FROM "User" WHERE id = $1 RETURNING *`, [id]);
+    return result.rows[0];
 }
