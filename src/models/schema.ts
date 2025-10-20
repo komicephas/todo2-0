@@ -5,17 +5,18 @@ import type { taches, users } from "./model.js";
 type nouveautache = taches ; 
 type nouveuaxuser = users ; 
 
+
+
 export const tacheSchema = z.object({
     id: z.number().optional(),
     titre: z.string().min(1, { message: "Le titre est obligatoire" }),
     dateCréation: z.date().optional(),
-    dateFin: z.date().optional(),
-    note: z.array(z.string()).optional(),   
-    priorite: z.
-enum(['haute', 'moyenne', 'basse', 'autres']).optional(),
+   dateFin: z.coerce.date().optional(),
+    note: z.string().optional(),   
+    priorite: z.enum(['haute', 'moyenne', 'basse', 'autres']).optional(),
     status: z.enum(['en_cours', 'A_faire', 'terminé']).optional(),
     categorie: z.enum(['travail', 'personnel', 'courses', 'voyage', 'examens', 'autres']).optional(),
-    userid: z.number(), 
+    userid: z.number().optional(), 
 })as z.ZodType<nouveautache>; 
 
 export const userSchema = z.object({

@@ -6,12 +6,12 @@ export type taches= {
    id: number;
     titre: string;
     datecreation?: Date; // Générée automatiquement par la DB
-    dateFin?: Date;
-    note?: string[];
+    dateFin?: Date ;
+    note?: string;
     priorite?: "basse" | "moyenne" | "haute" | "autres";
     status?: "en_cours" | "A_faire" | "terminé";
     categorie?: "travail" | "personnel" | "courses" | "voyage" | "examens" | "autres";
-    userid: number;
+    userid?: number;
 } ;
 
 export type users = {

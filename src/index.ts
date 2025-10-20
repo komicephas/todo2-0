@@ -6,7 +6,12 @@ import route from "./routes/route.js";
 const app = Express();
 
 
-app.use(cors());
+app.use(cors({
+  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']
+}));
+
 app.use(Express.json());
 app.use(Express.urlencoded({ extended: true }));
 app.use('/taches', route);
